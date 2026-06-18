@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우당탕탕! 20가지 기체 탐험대</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 나눔스퀘어라운드 대체용으로 귀여운 주아/고딕 서체 사용 -->
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nanum Gothic', sans-serif;
+    }
+    .font-jua {
+      font-family: 'Jua', sans-serif;
+    }
+    /* 애니메이션 효과 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .float-anim {
+      animation: float 4s ease-in-out infinite;
+    }
+    /* 스크롤바 디자인 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="bg-white border-b-4 border-sky-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="changeTab('encyclopedia')">
+        <div class="w-12 h-12 bg-sky-400 rounded-full flex items-center justify-center text-3xl float-anim shadow-md">
+          ☁️
+        </div>
+        <div>
+          <h1 class="text-2xl font-jua text-sky-600 tracking-wide flex items-center gap-2">
+            우당탕탕! 20가지 기체 탐험대
+          </h1>
+          <p class="text-xs text-sky-400 font-bold">초등 6학년 기체 탐구 과학 교실</p>
+        </div>
+      </div>
+      <nav class="flex gap-2 sm:gap-4">
+        <button id="nav-encyclopedia" onclick="changeTab('encyclopedia')" class="px-4 py-2 rounded-full font-bold transition-all text-sm sm:text-base bg-sky-500 text-white shadow-md">
+          📖 기체 도감
+        </button>
+        <button id="nav-lab" onclick="changeTab('lab')" class="px-4 py-2 rounded-full font-bold transition-all text-sm sm:text-base bg-slate-100 text-slate-600 hover:bg-sky-100">
+          🧪 가상 실험실
+        </button>
+        <button id="nav-quiz" onclick="changeTab('quiz')" class="px-4 py-2 rounded-full font-bold transition-all text-sm sm:text-base bg-slate-100 text-slate-600 hover:bg-sky-100">
+          💡 퀴즈 모험
+        </button>
+        <button id="nav-cert" onclick="changeTab('cert')" class="px-4 py-2 rounded-full font-bold transition-all text-sm sm:text-base bg-slate-100 text-slate-600 hover:bg-sky-100">
+          🏆 기체 박사 상장
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 가이드 캐릭터 말풍선 영역 -->
+  <div class="bg-sky-100/60 py-3 border-b border-sky-200">
+    <div class="max-w-6xl mx-auto px-4 flex items-center gap-4">
+      <div class="text-4xl">💭</div>
+      <div class="bg-white rounded-2xl p-3 shadow-sm border border-sky-100 relative flex-1 text-sm md:text-base">
+        <div class="absolute left-[-8px] top-4 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-white border-b-8 border-b-transparent"></div>
+        <span class="font-bold text-sky-600">도우미 가스미:</span> 
+        <span id="guide-text">안녕! 나는 기체 요정 '가스미'야. 눈에 보이지 않지만 우리 주변에 가득한 20가지 신기한 기체들을 함께 알아보자!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- TAB 1: 기체 도감 -->
+    <section id="tab-encyclopedia" class="tab-content block">
+      <!-- 기체 분류 & 검색 필터 -->
+      <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sky-100 mb-8">
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div>
+            <h2 class="text-xl font-jua text-slate-700 mb-1">🔍 어떤 기체를 찾고 싶나요?</h2>
+            <p class="text-xs text-slate-400">성질이나 필터를 이용해 기체를 모아보세요!</p>
+          </div>
+          <!-- 검색창 -->
+          <div class="relative w-full md:w-64">
+            <input id="search-input" oninput="filterGases()" type="text" placeholder="기체 이름이나 화학식 검색..." class="w-full px-4 py-2 border-2 border-sky-200 rounded-full focus:outline-none focus:border-sky-400 text-sm">
+            <span class="absolute right-4 top-2.5 text-slate-400">🔍</span>
+          </div>
+        </div>
+
+        <!-- 카테고리 태그 버튼 -->
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button onclick="filterCategory('all')" id="cat-all" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-sky-500 text-white shadow-sm">
+            전체 기체 (20)
+          </button>
+          <button onclick="filterCategory('everyday')" id="cat-everyday" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-sky-100">
+            우리 주변 기체 🏠
+          </button>
+          <button onclick="filterCategory('industry')" id="cat-industry" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-sky-100">
+            첨단 과학/산업 기체 🚀
+          </button>
+          <button onclick="filterCategory('light')" id="cat-light" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-sky-100">
+            가벼운 기체 🎈
+          </button>
+          <button onclick="filterCategory('safety')" id="cat-safety" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-sky-100">
+            주의/위험한 기체 ⚠️
+          </button>
+        </div>
+      </div>
+
+      <!-- 기체 카드 그리드 -->
+      <div id="gas-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- JS로 동적 생성됨 -->
+      </div>
+    </section>
+
+    <!-- TAB 2: 가상 실험실 -->
+    <section id="tab-lab" class="tab-content hidden">
+      <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sky-100 mb-8 text-center max-w-3xl mx-auto">
+        <h2 class="text-3xl font-jua text-sky-600 mb-2">🧪 가스미의 신기한 가상 실험실</h2>
+        <p class="text-slate-500 text-sm">기체를 직접 골라서 어떤 현상이 벌어지는지 실험해보자!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- 실험 가이드 및 선택창 -->
+        <div class="md:col-span-4 bg-white rounded-3xl p-6 shadow-md border-2 border-sky-100">
+          <h3 class="font-jua text-lg text-slate-700 mb-4">🔬 실험 주제 선택하기</h3>
+          <div class="flex flex-col gap-3">
+            <button onclick="selectExperiment('balloon')" id="exp-btn-balloon" class="exp-btn text-left p-4 rounded-2xl border-2 border-sky-400 bg-sky-50 font-bold transition-all flex items-center justify-between">
+              <span>🎈 둥실둥실 풍선 불기</span>
+              <span class="text-xs text-sky-600 font-normal">인기 ★★★</span>
+            </button>
+            <button onclick="selectExperiment('candle')" id="exp-btn-candle" class="exp-btn text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-sky-200 transition-all flex items-center justify-between">
+              <span>🕯️ 신기한 촛불 살리기/끄기</span>
+              <span class="text-xs text-sky-600 font-normal">인기 ★★★</span>
+            </button>
+            <button onclick="selectExperiment('snack')" id="exp-btn-snack" class="exp-btn text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-sky-200 transition-all flex items-center justify-between">
+              <span>🥔 과자 봉지 채우기</span>
+              <span class="text-xs text-sky-600 font-normal">인기 ★★☆</span>
+            </button>
+            <button onclick="selectExperiment('neon')" id="exp-btn-neon" class="exp-btn text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-sky-200 transition-all flex items-center justify-between">
+              <span>🚨 반짝반짝 네온사인 만들기</span>
+              <span class="text-xs text-sky-600 font-normal">인기 ★★☆</span>
+            </button>
+          </div>
+
+          <div class="mt-6 border-t border-slate-100 pt-4">
+            <h4 class="font-bold text-slate-700 text-sm mb-2">🧪 넣어볼 기체를 선택하세요:</h4>
+            <div id="lab-gas-select" class="grid grid-cols-2 gap-2">
+              <!-- 선택된 실험에 맞춰 가스 리스트가 업데이트 됨 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 실험 반응 시각화 스크린 -->
+        <div class="md:col-span-8 bg-slate-900 rounded-3xl p-8 shadow-xl min-h-[450px] relative overflow-hidden border-4 border-slate-800 flex flex-col justify-between items-center text-white">
+          <!-- 스크린 상단 바 -->
+          <div class="w-full flex justify-between items-center border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+              <span class="text-xs text-slate-400 font-mono ml-2">LAB_MONITOR_v1.2.sys</span>
+            </div>
+            <div class="text-xs bg-slate-800 px-3 py-1 rounded text-cyan-400 font-mono" id="lab-selected-exp-title">
+              실험: 풍선 불기
+            </div>
+          </div>
+
+          <!-- 메인 애니메이션 캔버스/영역 -->
+          <div class="flex-grow flex items-center justify-center relative w-full h-64 overflow-hidden" id="lab-render-zone">
+            <!-- 🎈 풍선 실험 렌더링 디폴트 -->
+            <div id="render-balloon" class="flex flex-col items-center justify-center transition-all duration-1000 relative">
+              <div id="lab-balloon-graphic" class="w-24 h-28 bg-slate-700 rounded-full flex flex-col items-center justify-center relative shadow-lg transform origin-bottom transition-all duration-1000 scale-50">
+                <span id="lab-balloon-text" class="text-white text-xs font-bold">기체를 기다려요</span>
+                <div class="absolute bottom-[-10px] w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[12px] border-t-inherit"></div>
+              </div>
+              <div class="w-1 h-32 bg-slate-400 rounded"></div>
+              <div class="w-12 h-6 bg-amber-700 rounded-t-md text-[8px] text-center pt-1 text-slate-200">주입기</div>
+            </div>
+          </div>
+
+          <!-- 스크린 하단 컨트롤 및 결과 자막 -->
+          <div class="w-full bg-slate-800/80 p-4 rounded-2xl border border-slate-700/50 mt-4">
+            <h4 class="text-cyan-400 font-bold text-xs mb-1">🤖 인공지능 분석 결과:</h4>
+            <p id="lab-result-text" class="text-sm text-slate-200">기체를 선택한 뒤 주입하여 어떤 일이 생기는지 관찰해 봐!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 퀴즈 모험 -->
+    <section id="tab-quiz" class="tab-content hidden">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl p-8 shadow-md border-2 border-sky-100">
+        <!-- 시작 화면 -->
+        <div id="quiz-start-screen" class="text-center py-8">
+          <div class="text-6xl mb-4">🏆</div>
+          <h2 class="text-3xl font-jua text-sky-600 mb-2">도전! 기체 퀴즈 모험</h2>
+          <p class="text-slate-500 mb-6 text-sm">배운 기체들에 대한 퀴즈를 맞추고 훌륭한 <strong class="text-sky-500 font-bold">기체 박사 상장</strong>을 획득하세요!</p>
+          <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100 text-left mb-6 text-sm">
+            <p class="font-bold text-sky-600 mb-1">💡 퀴즈 규칙:</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>문제는 총 5문제로 구성되어 있습니다.</li>
+              <li>모든 문제를 다 풀어야 상장을 발급받을 수 있어요!</li>
+              <li>틀려도 다시 고를 수 있으니 걱정 마세요!</li>
+            </ul>
+          </div>
+          <button onclick="startQuiz()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-2xl shadow-md transition-all text-lg font-jua tracking-wide">
+            🚀 퀴즈 원정대 출발하기!
+          </button>
+        </div>
+
+        <!-- 문제 풀이 화면 -->
+        <div id="quiz-play-screen" class="hidden">
+          <div class="flex justify-between items-center mb-6">
+            <span class="text-xs bg-sky-100 text-sky-600 font-bold px-3 py-1.5 rounded-full" id="quiz-progress">1단계 / 5단계</span>
+            <span class="text-sm font-bold text-amber-500" id="quiz-score">점수: 0점</span>
+          </div>
+
+          <!-- 질문 -->
+          <div class="mb-8">
+            <h3 class="text-lg font-bold text-slate-800" id="quiz-question-title">기체 질문이 들어가는 자리입니다.</h3>
+          </div>
+
+          <!-- 보기 목록 -->
+          <div class="grid grid-cols-1 gap-3 mb-8" id="quiz-options-container">
+            <!-- JS 동적 생성 -->
+          </div>
+
+          <!-- 결과 피드백 박스 -->
+          <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-center font-bold text-sm mb-4">
+            정답/오답 결과 메세지 영역
+          </div>
+        </div>
+
+        <!-- 퀴즈 완료 화면 -->
+        <div id="quiz-end-screen" class="hidden text-center py-8">
+          <div class="text-6xl mb-4 float-anim">👑</div>
+          <h2 class="text-3xl font-jua text-sky-600 mb-2">우와! 퀴즈 마스터 완료!</h2>
+          <p class="text-slate-600 mb-6 text-sm">훌륭하게 기체 퀴즈 5문제를 모두 마스터했습니다!</p>
+          <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-200 inline-block mb-6">
+            <p class="text-amber-800 font-bold mb-1">최종 등급</p>
+            <p class="text-2xl font-jua text-amber-600">🥇 일등석 기체 대박사</p>
+          </div>
+          <p class="text-slate-400 text-xs mb-6">이제 '기체 박사 상장' 탭으로 이동해서 멋진 상장을 뽑아보세요!</p>
+          <button onclick="goToCertTab()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-2xl shadow-md transition-all font-jua text-lg tracking-wide">
+            🏆 상장 받으러 가기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 기체 박사 상장 -->
+    <section id="tab-cert" class="tab-content hidden">
+      <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 shadow-md border-2 border-sky-100 mb-6 text-center">
+        <h2 class="text-xl font-jua text-slate-700 mb-2">🎖️ 나만의 기체 박사 임명장 발급</h2>
+        <p class="text-xs text-slate-400 mb-4">어린이 탐험가의 이름을 입력해서 세련된 디지털 과학 임명장을 만들어보세요!</p>
+        <div class="flex gap-2 max-w-sm mx-auto">
+          <input type="text" id="student-name" placeholder="탐험가 이름 입력 (예: 홍길동)" class="border-2 border-sky-200 rounded-xl px-4 py-2 w-full text-sm focus:outline-none focus:border-sky-400" oninput="updateCertName()">
+          <button onclick="printCertificate()" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm whitespace-nowrap">
+            🖨️ 인쇄/저장
+          </button>
+        </div>
+      </div>
+
+      <!-- 상장 실물 가상 영역 -->
+      <div id="certificate-print-area" class="max-w-xl mx-auto bg-amber-50/50 p-8 rounded-3xl border-8 border-double border-amber-600 shadow-xl relative overflow-hidden bg-[radial-gradient(#fef3c7_1px,transparent_1px)] [background-size:16px_16px]">
+        <!-- 상장 리본 백그라운드 무늬 -->
+        <div class="absolute top-[-50px] right-[-50px] w-32 h-32 bg-amber-500 opacity-20 rounded-full"></div>
+        <div class="absolute bottom-[-50px] left-[-50px] w-32 h-32 bg-amber-500 opacity-20 rounded-full"></div>
+
+        <!-- 본문 내용 -->
+        <div class="border border-amber-800/20 p-8 flex flex-col items-center justify-between min-h-[480px]">
+          <div class="text-center">
+            <span class="text-amber-700 text-lg tracking-[0.5em] font-bold">임명장</span>
+            <div class="w-16 h-1 bg-amber-700 mx-auto mt-2 mb-8"></div>
+          </div>
+
+          <div class="w-full text-left space-y-4 my-6">
+            <p class="text-slate-800 font-bold text-lg">
+              성 명: <span id="cert-viewer-name" class="text-amber-800 font-extrabold text-xl underline decoration-double decoration-amber-600">어린이 탐험가</span>
+            </p>
+            <p class="text-slate-800 font-bold text-base">
+              직 책: <span class="text-sky-600">우주 기체 대박사 (Gas Specialist)</span>
+            </p>
+          </div>
+
+          <div class="text-center my-6">
+            <p class="text-slate-600 leading-relaxed text-sm font-medium">
+              위의 어린이는 대기 중을 구성하는 20가지 다양한 기체들의 성질과 쓰임새를 성실히 학습하고, 가상 실험과 탐험 퀴즈를 성공적으로 완수하여 뛰어난 과학적 호기심과 지식을 증명하였기에 본 기체 박사 임명장을 수여합니다.
+            </p>
+          </div>
+
+          <div class="w-full flex justify-between items-end mt-8">
+            <div class="text-left text-xs text-slate-400">
+              <p>발행처: 우당탕탕 기체 탐험 본부</p>
+              <p>날짜: <span id="cert-date">2026.06.18</span></p>
+            </div>
+            <!-- 황금 인장 도장 -->
+            <div class="w-20 h-20 bg-amber-500 border-4 border-amber-600 rounded-full flex flex-col items-center justify-center text-white relative shadow-md transform rotate-12">
+              <span class="text-[8px] font-extrabold tracking-widest">기체탐험</span>
+              <span class="text-2xl font-bold">🏆</span>
+              <span class="text-[8px] font-extrabold tracking-widest">공식인장</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 상세 정보 모달 (기체 클릭 시 나옴) -->
+  <div id="gas-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-4 border-sky-400 transform scale-95 transition-all duration-300">
+      <!-- 상단 이미지 및 타이틀 -->
+      <div class="relative h-56 bg-sky-200">
+        <!-- 메인 기체 사진 -->
+        <img id="modal-image" src="" alt="기체 사진" class="w-full h-full object-cover">
+        <!-- 닫기 버튼 -->
+        <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold hover:bg-black/70 text-lg transition-all">✕</button>
+        <!-- 포뮬러 뱃지 -->
+        <span id="modal-formula" class="absolute bottom-4 left-4 bg-sky-500 text-white px-3 py-1 rounded-full font-bold text-sm shadow-md">O2</span>
+      </div>
+
+      <!-- 모달 바디 본문 -->
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span id="modal-emoji" class="text-4xl">🎈</span>
+          <div>
+            <h3 id="modal-name" class="text-2xl font-jua text-sky-600">산소</h3>
+            <span id="modal-category" class="text-xs bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded-md">우리 주변 기체</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 성질 섹션 -->
+          <div class="bg-sky-50/70 p-4 rounded-2xl border border-sky-100/60">
+            <h4 class="font-bold text-sky-700 text-sm mb-1.5">🌟 이 기체의 재미있는 성질:</h4>
+            <p id="modal-properties" class="text-slate-600 text-sm leading-relaxed">성질 설명 영역입니다.</p>
+          </div>
+
+          <!-- 사용 섹션 -->
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-100/60">
+            <h4 class="font-bold text-amber-700 text-sm mb-1.5">🛠️ 우리는 이럴 때 사용해요:</h4>
+            <p id="modal-uses" class="text-slate-600 text-sm leading-relaxed">쓰임새 설명 영역입니다.</p>
+          </div>
+        </div>
+
+        <!-- 하단 닫기 -->
+        <button onclick="closeModal()" class="w-full mt-6 bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-600 font-bold py-3 rounded-2xl transition-all text-sm">
+          아하! 이해했어요 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="bg-slate-800 text-slate-400 text-xs py-6 mt-8 border-t-4 border-slate-900">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+      <p class="font-bold text-slate-300">💡 초등학교 6학년 과학 교과 과정 연계 - 여러 가지 기체 탐구</p>
+      <p>본 사이트의 기체 설명은 6학년 학생들의 눈높이에 맞추어 안전 수칙 및 쓰임새 위주로 재구성되었습니다.</p>
+      <p class="text-slate-500">&copy; 2026 우당탕탕 기체 탐험대. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ----------------------------------------
+    // 데이터 정의: 20가지 기체의 성질과 사용
+    // ----------------------------------------
+    const gases = [
+      {
+        id: "oxygen",
+        name: "산소",
+        formula: "O₂",
+        emoji: "🫁",
+        category: "everyday",
+        tag: "생명의 기체",
+        properties: "색깔과 냄새가 전혀 없어요. 다른 물질이 훨훨 더 잘 타도록 돕는 멋진 능력을 가졌답니다. 우리가 건강하게 살아 숨 쉬기 위해 1초도 빠져서는 안 되는 아주 귀중한 기체예요!",
+        uses: "환자의 호흡을 돕는 의료용 산소통, 깊은 바다속을 탐험하는 잠수사들의 공기통, 그리고 금속을 자르고 붙이는 산소 용접에 많이 쓰여요.",
+        image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "co2",
+        name: "이산화 탄소",
+        formula: "CO₂",
+        emoji: "🥤",
+        category: "everyday",
+        tag: "불을 꺼주는 기체",
+        properties: "산소와 다르게 스스로 타지도 않고 다른 물질이 타는 것을 방해해서 불을 꺼주는 고마운 성질이 있어요. 공기보다 무겁고 물에 톡 쏘는 탄산으로 아주 잘 녹아요.",
+        uses: "불이 났을 때 뿌리는 소화기, 우리가 즐겨 먹는 톡 쏘는 콜라나 사이다 같은 탄산음료에 들어가요. 무대에서 피어오르는 하얀 연기(드라이아이스)로도 쓰여요.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "nitrogen",
+        name: "질소",
+        formula: "N₂",
+        emoji: "🥔",
+        category: "everyday",
+        tag: "얌전한 방패 기체",
+        properties: "우리가 마시는 공기 중에 78%나 들어있을 정도로 가장 가득 찬 기체예요. 다른 물질과 잘 반응하지 않고 가만히 있는 얌전한 성질이라 음식이 상하는 것을 방지해 줘요.",
+        uses: "바삭바삭한 감자칩 과자 봉지 속에 빵빵하게 들어간 충전 기체가 바로 질소예요! 온도를 아주 차갑게 만들어 음식을 즉시 얼려주는 '액체 질소' 냉각 장치로도 널리 쓰여요.",
+        image: "https://images.unsplash.com/photo-1530541930197-df1614ba5f3e?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "hydrogen",
+        name: "수소",
+        formula: "H₂",
+        emoji: "🚀",
+        category: "light",
+        tag: "가장 가벼운 우주 연료",
+        properties: "우주 전체에서 가장 흔하게 있는 기체이면서, 지구상에서 가장 가볍답니다. 불꽃이 닿으면 '펑!' 소리를 내면서 아주 뜨겁고 격렬하게 불타오르는 신기한 기체예요.",
+        uses: "친환경 미래 자동차인 수소 자동차를 움직이는 에너지가 되고, 거대한 우주선을 지구 밖으로 발사할 때 쓰이는 강력한 로켓 연료로 활약하고 있어요.",
+        image: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "helium",
+        name: "헬륨",
+        formula: "He",
+        emoji: "🎈",
+        category: "light",
+        tag: "둥실둥실 안전 기체",
+        properties: "수소 다음으로 가벼운 기체예요. 아주 가볍지만 수소와 다르게 불이 전혀 붙지 않아서 폭발 위험이 없는 아주 착하고 안전한 기체랍니다. 마시면 일시적으로 헬륨 목소리가 나와요.",
+        uses: "하늘 높이 올라가는 놀이공원의 알록달록 캐릭터 풍선, 거대한 하늘의 배 '비행선'의 안쪽을 가득 채우는 가스로 쓰여요.",
+        image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "neon",
+        name: "네온",
+        formula: "Ne",
+        emoji: "🏮",
+        category: "industry",
+        tag: "화려한 야경 빛",
+        properties: "평소에는 투명해서 아무것도 보이지 않지만, 둥근 유리관에 네온을 가두고 전기를 지이잉 통과시켜 주면 아주 눈부시고 예쁜 붉은 주황색 빛을 활활 뿜어내는 마법 같은 성질이 있어요.",
+        uses: "어두운 밤거리를 환하게 꾸며주는 알록달록 화려한 가게의 '네온사인 간판'을 밝히는 최고의 주인공이에요.",
+        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "argon",
+        name: "아르곤",
+        formula: "Ar",
+        emoji: "💡",
+        category: "industry",
+        tag: "완벽한 전구 지킴이",
+        properties: "다른 어떤 성질의 물질과도 친하게 지내지 않는 시크한 외톨이 기체예요. 뜨거운 온도로 변해도 절대로 폭발하거나 결합하지 않는 완벽한 안전성을 자랑합니다.",
+        uses: "반짝반짝 뜨겁게 타오르는 전구 내부의 필라멘트가 망가지지 않도록 보호막처럼 전구 속을 가득 채워줘요. 금속을 녹여 붙이는 섬세한 용접 기술에서도 쓰여요.",
+        image: "https://images.unsplash.com/photo-1550537687-c91072c4792d?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "ozone",
+        name: "오존",
+        formula: "O₃",
+        emoji: "🌍",
+        category: "everyday",
+        tag: "자외선 차단막",
+        properties: "산소 원자 3개가 똘똘 뭉친 기체예요. 특유의 비릿하고 날카로운 냄새를 풍기고 세균을 아주 빠르게 없애줘요. 하지만 기체를 직접 가득 마시면 폐에 해로울 수 있는 강한 성질이 있답니다.",
+        uses: "지구 하늘 높이 있는 '오존층'이 되어 태양에서 오는 나쁜 자외선을 막아줘요. 정수장에서 물속 세균을 소독하거나 공기 속 세균을 없애주는 살균기로도 쓰여요.",
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "methane",
+        name: "메테인",
+        formula: "CH₄",
+        emoji: "🔥",
+        category: "everyday",
+        tag: "타오르는 불꽃 에너지",
+        properties: "냄새가 없고 다른 기체보다 쉽게 불꽃을 만들어 엄청난 열에너지를 내는 훌륭한 연료 기체예요. 소나 양이 방귀를 뀔 때도 대량으로 나오는데, 지구 온난화를 부르기도 하는 장난꾸러기 기체예요.",
+        uses: "우리가 집에서 매일 요리할 때 켜는 가스레인지의 주성분인 '도시가스(LNG)'가 바로 이 메테인이에요. 버스가 달리는 압축천연가스(CNG) 연료로도 쓰인답니다.",
+        image: "https://images.unsplash.com/photo-1566378246598-5b11a0d486cc?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "co",
+        name: "일산화 탄소",
+        formula: "CO",
+        emoji: "⚠️",
+        category: "safety",
+        tag: "보이지 않는 독성 기체",
+        properties: "나무나 가스가 탈 때 산소가 모자라면 완전하게 타지 못해 생겨나는 무서운 기체예요. 냄새와 색이 없어 눈치채기 어렵지만, 우리 몸속 산소 전달을 완전 멈추게 만드는 치명적인 독성을 가지고 있어요.",
+        uses: "안전하게 주의해서 다뤄야 하는 유독 가스이지만, 공장에서 철광석을 뜨겁게 녹여 순수한 '철'을 뽑아낼 때(제철소 제련 기술)는 없어선 안 될 귀중한 재료로 요긴하게 쓰여요.",
+        image: "https://images.unsplash.com/photo-1584467541268-b040f83be3fd?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "ammonia",
+        name: "암모니아",
+        formula: "NH₃",
+        emoji: "🧪",
+        category: "safety",
+        tag: "코를 찌르는 강한 냄새",
+        properties: "화장실이나 청소할 때 나는 지독한 오줌 냄새의 원인이 되는 기체예요. 코를 찌르는 향이 아주 지독하고 물에 대단히 잘 녹아 약한 염기성 물질을 이루어요.",
+        uses: "식물이 무럭무럭 잘 자라게 땅에 뿌리는 풍부한 '질소 비료'를 대량으로 만드는 1등 주역이에요. 차가운 온도를 유지하는 거대한 얼음 공장이나 산업용 냉장고의 냉매 기체로도 쓰여요.",
+        image: "https://images.unsplash.com/photo-1628359355624-855775b5c9c8?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "chlorine",
+        name: "염소",
+        formula: "Cl₂",
+        emoji: "🏊",
+        category: "safety",
+        tag: "수영장 소독 대장",
+        properties: "약간 누리끼리하고 푸르스름한 황록색 기체로, 엄청나게 독하고 매캐한 자극적인 냄새가 나요. 세균과 곰팡이를 싹 쓸어버리는 살균력과 옷감을 투명하게 만드는 표백 능력이 강력해요.",
+        uses: "수영장에서 나는 특유의 소독 냄새가 바로 염소예요! 수돗물 속 세균을 살균 소독하고, 옷을 하얗게 빨아주는 청소용 '락스'를 만드는 필수 기체랍니다.",
+        image: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "krypton",
+        name: "크립톤",
+        formula: "Kr",
+        emoji: "🪟",
+        category: "industry",
+        tag: "따뜻한 단열 차단",
+        properties: "공기 중에 정말 미세하게 들어 있는 귀하고 아주 무거운 기체예요. 열이 이동하는 것을 강력하게 차단하는 단열 능력이 탁월하고, 강렬하고 우아한 녹색이나 백색 빛을 통과시키는 능력이 있어요.",
+        uses: "추운 겨울철 바람을 막아주는 고급 이중창 유리 틈새 사이에 채워 넣어 단열 효과를 극대화해 줘요. 고속 카메라의 조명이나 눈 수술을 할 때의 의료용 레이저로도 활용돼요.",
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "xenon",
+        name: "제논",
+        formula: "Xe",
+        emoji: "📸",
+        category: "industry",
+        tag: "번쩍이는 고강도 플래시",
+        properties: "대기 중에서 진짜 찾기 힘든 초고가 명품 기체예요. 무거워서 아래쪽에 존재하며, 강한 전기가 흐를 때 눈이 부시도록 선명하고 엄청나게 밝은 하얀색 청백빛을 폭발적으로 만들어내요.",
+        uses: "카메라의 강력한 플래시 플래시 전구, 초고성능 자동차 헤드라이트 조명에 쓰여요. 신기하게도 최첨단 우주 탐사선이 우주를 여행할 때 비추는 '이온 엔진'의 연료 기체로 쓰인답니다.",
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "watervapor",
+        name: "수증기",
+        formula: "H₂O",
+        emoji: "☁️",
+        category: "everyday",
+        tag: "변신의 천재 기체",
+        properties: "액체 상태인 물이 햇빛과 열을 받아 기체로 높이 변신한 거예요. 수증기 상태에서는 우리 눈에 전~혀 보이지 않는다는 사실! (주전자에서 뿜어져 나오는 김이나 하늘의 하얀 구름은 물방울 액체랍니다)",
+        uses: "지구 하늘 위에서 구름과 비, 눈이 되어 우리에게 맑은 날씨를 전해줘요. 옛날 산업혁명 시절에는 거대한 열차와 배를 통째로 움직인 힘의 원천 '증기기관'으로 엄청난 혁신을 주었어요.",
+        image: "https://images.unsplash.com/photo-1548263544-d66710204757?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "butane",
+        name: "뷰테인 (부탄)",
+        formula: "C₄H₁₀",
+        emoji: "🔥",
+        category: "everyday",
+        tag: "간편한 휴대 불꽃",
+        properties: "가볍게 힘을 주어 누르면 기체에서 액체로 금방 꾹 눌러 담기는 편리한 압축 성질을 가져서 작은 통에 대량으로 담아 보관하기 좋아요. 불이 아주 고르게 훌륭하게 타는 고성능 가스랍니다.",
+        uses: "가족들과 캠핑이나 야외에 나가 고기를 구워 먹을 때 유용하게 켜는 은색 휴대용 '부탄 가스레인지' 캔 속에 찰랑찰랑 액체로 들어있다가 불꽃으로 뿜어집니다.",
+        image: "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "propane",
+        name: "프로페인 (프로판)",
+        formula: "C₃H₈",
+        emoji: "🪵",
+        category: "everyday",
+        tag: "겨울철 요리 연료",
+        properties: "뷰테인과 아주 흡사하게 타오르지만, 꽁꽁 얼어붙는 추운 겨울 날씨에도 얼지 않고 쌩쌩하게 기체로 아주 잘 피어나는 멋진 성질이 있어요. 액체에서 기체로 변하면 부피가 250배나 불어나요.",
+        uses: "시골 주택이나 야외 가스통에서 쓰이는 회색 'LPG 가스통'의 주요 원료 기체예요. 식당 요리용 화구 연료나 오토바이 퀵배달 가스통, 캠핑 카라반 가스로 대활약하고 있어요.",
+        image: "https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "radon",
+        name: "라돈",
+        formula: "Rn",
+        emoji: "⛰️",
+        category: "safety",
+        tag: "자연의 방사성 무거운 기체",
+        properties: "우리가 살고 있는 땅 밑 바위, 흙, 오래된 벽 시멘트에서 저절로 슬금슬금 배어 나오는 신기하고 신비로운 아주 무거운 자연 기체예요. 하지만 눈에 보이지 않는데 방사선 물질을 뿜어 환기를 하지 않고 숨을 가득 쉬면 몸에 엄청 안 좋은 해를 끼쳐요.",
+        uses: "매우 위험할 수 있으나, 철저한 안전 장비를 장착한 과학 연구소에서 암 세포를 정밀 타격하여 치료하는 고성능 방사선 의학용 연구 치료에 미세하게 소중히 활용돼요.",
+        image: "https://images.unsplash.com/photo-1525490829609-d166ddb58ee9?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "n2o",
+        name: "아산화 질소",
+        formula: "N₂O",
+        emoji: "🤡",
+        category: "safety",
+        tag: "웃음꽃 가스",
+        properties: "이 기체를 살짝 들이마시면 얼굴 표정 근육이 사르르 풀리며 몸이 편안해지고 웃음이 가득 피어나게 만드는 마법의 성질을 가져서 '웃음 가스(Laughing Gas)'라고 재미있게 불러요. 고통을 잠시 잊게 해 준답니다.",
+        uses: "어린이들이 무서운 치과 치료나 수술을 할 때 통증을 못 느끼도록 가벼운 '어린이 흡입 마취제'로 안전하게 쓰여요. 또, 달콤한 조각케이크 위의 하얀 휘핑크림을 빵빵하게 부풀려 올려줄 때 휘핑 기체로 활약해요.",
+        image: "https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "ethylene",
+        name: "에틸렌",
+        formula: "C₂H₄",
+        emoji: "🍌",
+        category: "everyday",
+        tag: "과일 익히는 마술사",
+        properties: "과일나무나 채소가 자라며 자연스럽게 스스로 조금씩 내뿜는 천연 식물 호르몬 기체예요. 주변 과일들을 자극해서 상큼하고 달콤하고 부드럽게 빨리 맛있게 숙성시켜 주는 멋진 성질을 가졌답니다.",
+        uses: "아주 멀리서 덜 자란 초록색 상태로 따서 들여온 바나나, 단단한 떫은 토마토, 떫은 감 등을 먹기 하루 이틀 전에 상자 속에 에틸렌을 흘려보내 순식간에 노랗고 빨갛게 맛있게 익히는 과학 농업 기술에 무척 잘 쓰여요.",
+        image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=400&q=80"
+      }
+    ];
+
+    // 퀴즈 문제 풀 (10문제 중 5개 랜덤으로 사용)
+    const quizPool = [
+      {
+        question: "1. 우리 주변의 과자가 부서지지 않게 하고 상하지 않도록 빵빵하게 봉지 안에 충전해 두는 '얌전한 방패 기체'는 무엇일까요?",
+        options: ["산소 (O₂)", "질소 (N₂)", "헬륨 (He)", "수소 (H₂)"],
+        answer: 1,
+        desc: "질소는 다른 물질과 쉽게 반응하지 않고 얌전해서 과자 맛이 나빠지지 않고 부서지지도 않게 막아준답니다!"
+      },
+      {
+        question: "2. 지구상에서 가장 가벼운 기체로, 불꽃이 닿으면 '펑!'하고 힘차게 불타올라 미래 친환경 자동차 및 우주선 로켓 연료로 쓰이는 기체는?",
+        options: ["아르곤 (Ar)", "헬륨 (He)", "수소 (H₂)", "이산화 탄소 (CO₂)"],
+        answer: 2,
+        desc: "수소는 우주에서 가장 흔하고 가벼우며 연소할 때 큰 에너지를 뿜어내어 최고의 친환경 우주선 연료로 손꼽힙니다."
+      },
+      {
+        question: "3. 스스로 불에 타지 않는 안전한 성질을 가져서, 불이 났을 때 분사해 산소를 차단함으로써 불을 꺼주는 소화기 안의 가스는?",
+        options: ["산소 (O₂)", "이산화 탄소 (CO₂)", "네온 (Ne)", "질소 (N₂)"],
+        answer: 1,
+        desc: "이산화 탄소는 공기보다 무겁고 불을 차단해 꺼버리는 능력이 탁월해 소화기와 아주 차가운 드라이아이스로 활약해요!"
+      },
+      {
+        question: "4. 가볍게 들이마시면 잠시 기분이 편안해지고 자꾸 쿡쿡 웃음이 난다고 하여 '웃음 가스'라고 부르고, 치과나 수술 시 어린이를 위한 무해한 마취 가스로 사용되는 기체는?",
+        options: ["아산화 질소 (N₂O)", "오존 (O₃)", "에틸렌 (C₂H₄)", "암모니아 (NH₃)"],
+        answer: 0,
+        desc: "아산화 질소는 통증을 줄여주고 기분을 편하게 해 주어서 안전하고 부드러운 치료 마취 가스 및 휘핑크림 팽창에 활약해요."
+      },
+      {
+        question: "5. 다른 물질과 도통 친화성이 없고 변함없이 얌전하여 전구 필라멘트가 망가지지 않게 보호하고, 쇠를 용접할 때 산소를 밀어내는 최고의 기체는?",
+        options: ["메테인 (CH₄)", "염소 (Cl₂)", "산소 (O₂)", "아르곤 (Ar)"],
+        answer: 3,
+        desc: "아르곤은 다른 물질과 절대로 짝짓지 않는 안전한 외톨이 기체라서 전구 내부 필라멘트가 열에 타지 않고 빛나도록 잘 지켜줍니다."
+      },
+      {
+        question: "6. 수영장에서 냄새가 나고, 수돗물 속 나쁜 세균을 싹 몰아내는 독한 황록색 기체로, 표백제나 락스 성분에 포함되는 이것은?",
+        options: ["염소 (Cl₂)", "헬륨 (He)", "제논 (Xe)", "라돈 (Rn)"],
+        answer: 0,
+        desc: "염소는 살균 능력이 기가 막히게 세서 수돗물 살균 및 우리 수영장을 안전하고 깨끗하게 지키는 방역 요정이에요."
+      },
+      {
+        question: "7. 공기 중에 아주 희박하지만 전기가 통할 때 화려하고 우아한 붉은 주황빛 광선 빛을 뿜어서 아름다운 야경 간판을 수놓는 기체는?",
+        options: ["이산화 탄소 (CO₂)", "네온 (Ne)", "수증기 (H₂O)", "뷰테인 (C₄H₁₀)"],
+        answer: 1,
+        desc: "네온은 밤하늘 아름다운 간판의 대명사 '네온사인'을 밝히는 데 일등 공신 역할을 도맡아 한답니다."
+      },
+      {
+        question: "8. 초록색 바나나나 떫은 토마토 등을 상자 속에 넣어두었을 때, 스스로 맛있고 상큼한 노란 과일로 완벽하게 익히는 마술 같은 식물 기체는?",
+        options: ["수증기 (H₂O)", "에틸렌 (C₂H₄)", "라돈 (Rn)", "암모니아 (NH₃)"],
+        answer: 1,
+        desc: "에틸렌은 식물이 내는 기체 호르몬으로 과일을 빠르고 맛있게 숙성시켜 사람들에게 건네줍니다."
+      }
+    ];
+
+    // ----------------------------------------
+    // 전역 사운드 이펙트 재생기 (Web Audio API)
+    // ----------------------------------------
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'success') {
+        // 정답 성공: 높은 도미솔 알림
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+
+        setTimeout(() => {
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+          gain2.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          osc2.start();
+          osc2.stop(audioCtx.currentTime + 0.15);
+        }, 120);
+
+        setTimeout(() => {
+          const osc3 = audioCtx.createOscillator();
+          const gain3 = audioCtx.createGain();
+          osc3.connect(gain3);
+          gain3.connect(audioCtx.destination);
+          osc3.type = 'triangle';
+          osc3.frequency.setValueAtTime(783.99, audioCtx.currentTime); // G5
+          gain3.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          osc3.start();
+          osc3.stop(audioCtx.currentTime + 0.3);
+        }, 240);
+
+      } else if (type === 'fail') {
+        // 오답/실패: 낮은 파- 레- 음침한 소리
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220.00, audioCtx.currentTime); // A3
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+        
+        setTimeout(() => {
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.type = 'sawtooth';
+          osc2.frequency.setValueAtTime(174.61, audioCtx.currentTime); // F3
+          gain2.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          osc2.start();
+          osc2.stop(audioCtx.currentTime + 0.35);
+        }, 200);
+
+      } else if (type === 'click') {
+        // 미세한 버튼 클릭음
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } else if (type === 'whoosh') {
+        // 풍선 부는 쉬익 소리 (화이트 노이즈 느낌의 필터링 효과 비슷하게 모사)
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 1.2);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.2);
+      }
+    }
+
+    // ----------------------------------------
+    // 기체 도감 로직 구현
+    // ----------------------------------------
+    const gasGrid = document.getElementById('gas-grid');
+
+    function renderGases(dataList) {
+      gasGrid.innerHTML = '';
+      if(dataList.length === 0) {
+        gasGrid.innerHTML = `
+          <div class="col-span-full text-center py-12 text-slate-400">
+            <span class="text-5xl block mb-2">🔎</span>
+            조건에 맞는 기체를 찾을 수 없어요. 다른 키워드를 검색해보세요!
+          </div>
+        `;
+        return;
+      }
+      
+      dataList.forEach(gas => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-3xl overflow-hidden shadow-sm border-2 border-slate-100 hover:border-sky-300 hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between group";
+        card.setAttribute('onclick', `openModal('${gas.id}')`);
+
+        // 카테고리별 컬러 맵핑
+        let catText = "우리 주변 기체 🏠";
+        if (gas.category === 'industry') catText = "첨단 과학 기체 🚀";
+        if (gas.category === 'light') catText = "가벼운 기체 🎈";
+        if (gas.category === 'safety') catText = "주의/위험 기체 ⚠️";
+
+        card.innerHTML = `
+          <div>
+            <!-- 상단 이미지 영역 -->
+            <div class="relative w-full h-40 overflow-hidden bg-sky-100">
+              <!-- Unsplash 실제 사진 및 로딩 에러 시 이모티콘 뷰어 작동 -->
+              <img src="${gas.image}" alt="${gas.name}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-sky-200 text-sky-800 p-4 text-center">
+                <span class="text-4xl mb-1">${gas.emoji}</span>
+                <span class="text-xs font-semibold">${gas.name} (${gas.formula})</span>
+              </div>
+              <span class="absolute top-3 left-3 bg-white/90 text-slate-800 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">${gas.tag}</span>
+              <span class="absolute bottom-3 right-3 bg-sky-500 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-sm">${gas.formula}</span>
+            </div>
+
+            <!-- 내용 텍스트 영역 -->
+            <div class="p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xl">${gas.emoji}</span>
+                <h3 class="font-jua text-lg text-slate-800 group-hover:text-sky-500 transition-colors">${gas.name}</h3>
+              </div>
+              <p class="text-xs text-slate-400 mb-3">${catText}</p>
+              <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed">
+                ${gas.properties}
+              </p>
+            </div>
+          </div>
+
+          <!-- 하단 버튼 터치 영역 -->
+          <div class="px-5 pb-5 pt-1">
+            <button class="w-full bg-slate-50 hover:bg-sky-500 group-hover:bg-sky-50 group-hover:text-sky-600 text-slate-500 font-bold text-xs py-2 px-3 rounded-xl transition-all text-center">
+              자세히 알아보기 🔬
+            </button>
+          </div>
+        `;
+        gasGrid.appendChild(card);
+      });
+    }
+
+    // 초기 기체 렌더링
+    renderGases(gases);
+
+    // 검색 기능
+    function filterGases() {
+      const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+      const filtered = gases.filter(g => 
+        g.name.toLowerCase().includes(keyword) || 
+        g.formula.toLowerCase().includes(keyword) ||
+        g.tag.toLowerCase().includes(keyword) ||
+        g.properties.toLowerCase().includes(keyword)
+      );
+      renderGases(filtered);
+    }
+
+    // 카테고리 필터링
+    let currentCategory = 'all';
+    function filterCategory(cat) {
+      playSound('click');
+      currentCategory = cat;
+      
+      // 버튼 하이라이트 갱신
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-sky-100";
+      });
+      document.getElementById('cat-' + cat).className = "cat-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-sky-500 text-white shadow-sm";
+
+      let filtered = gases;
+      if (cat !== 'all') {
+        filtered = gases.filter(g => g.category === cat);
+      }
+      renderGases(filtered);
+    }
+
+    // ----------------------------------------
+    // 모달 제어 로직
+    // ----------------------------------------
+    const modal = document.getElementById('gas-modal');
+    const modalImg = document.getElementById('modal-image');
+    const modalName = document.getElementById('modal-name');
+    const modalFormula = document.getElementById('modal-formula');
+    const modalEmoji = document.getElementById('modal-emoji');
+    const modalCat = document.getElementById('modal-category');
+    const modalProp = document.getElementById('modal-properties');
+    const modalUses = document.getElementById('modal-uses');
+
+    function openModal(id) {
+      playSound('click');
+      const gas = gases.find(g => g.id === id);
+      if(!gas) return;
+
+      modalImg.src = gas.image;
+      modalImg.onerror = function() {
+        this.style.display = 'none';
+      };
+      modalImg.style.display = 'block';
+
+      modalName.textContent = gas.name;
+      modalFormula.textContent = gas.formula;
+      modalEmoji.textContent = gas.emoji;
+      
+      let catText = "우리 주변 기체 🏠";
+      if (gas.category === 'industry') catText = "첨단 과학 기체 🚀";
+      if (gas.category === 'light') catText = "가벼운 기체 🎈";
+      if (gas.category === 'safety') catText = "주의/위험 기체 ⚠️";
+      modalCat.textContent = catText;
+
+      modalProp.textContent = gas.properties;
+      modalUses.textContent = gas.uses;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden'; // 바디 스크롤 차단
+    }
+
+    function closeModal() {
+      playSound('click');
+      modal.classList.add('hidden');
+      document.body.style.overflow = ''; // 바디 스크롤 복구
+    }
+
+    // ----------------------------------------
+    // 네비게이션 탭 체인저
+    // ----------------------------------------
+    function changeTab(tabId) {
+      playSound('click');
+      // 가스미 말말말 기본 세팅
+      const guideText = document.getElementById('guide-text');
+      if (tabId === 'encyclopedia') {
+        guideText.innerHTML = "알아보고 싶은 신기한 기체의 카드를 클릭하면 성질과 비밀스런 쓰임새를 재미있게 가르쳐 줄게!";
+      } else if (tabId === 'lab') {
+        guideText.innerHTML = "와! 기체 실험실이야. 다양한 기체를 골라서 풍선도 띄워보고 네온사인도 번쩍이게 밝혀보자구!";
+        selectExperiment('balloon'); // 진입 시 기본 풍선 실험 로드
+      } else if (tabId === 'quiz') {
+        guideText.innerHTML = "너의 뇌를 반짝이게 할 시간! 기체 탐험 퀴즈를 모두 풀면 멋진 기체 박사 칭호가 담긴 상장을 줄게!";
+      } else if (tabId === 'cert') {
+        guideText.innerHTML = "상장 코너에 도착했어! 퀴즈를 다 푼 뒤 너의 당당한 이름을 써서 친구들과 선생님께 자랑해 보렴!";
+      }
+
+      // 탭 화면 전환
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      // 네비 버튼 하이라이트 갱신
+      const navButtons = ['encyclopedia', 'lab', 'quiz', 'cert'];
+      navButtons.forEach(nav => {
+        const btn = document.getElementById('nav-' + nav);
+        if (nav === tabId) {
+          btn.className = "px-4 py-2 rounded-full font-bold transition-all text-sm sm:text-base bg-sky-500 text-white shadow-md";
+        } else {
+          btn.className = "px-4 py-2 rounded-full font-bold transition-all text-sm sm:text-base bg-slate-100 text-slate-600 hover:bg-sky-100";
+        }
+      });
+    }
+
+    // ----------------------------------------
+    // 🧪 가상 실험실 시뮬레이션 작동 코드
+    // ----------------------------------------
+    let selectedExp = 'balloon';
+
+    function selectExperiment(expName) {
+      playSound('click');
+      selectedExp = expName;
+      
+      // 가상 스크린 제목 세팅
+      const titleMap = {
+        'balloon': '실험: 둥실둥실 풍선 불기 🎈',
+        'candle': '실험: 촛불 살리기/끄기 🕯️',
+        'snack': '실험: 과자 봉지 채우기 🥔',
+        'neon': '실험: 반짝반짝 네온사인 🚨'
+      };
+      document.getElementById('lab-selected-exp-title').textContent = titleMap[expName];
+
+      // 버튼 디자인 갱신
+      document.querySelectorAll('.exp-btn').forEach(btn => {
+        btn.className = "exp-btn text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-sky-200 transition-all flex items-center justify-between";
+      });
+      document.getElementById('exp-btn-' + expName).className = "exp-btn text-left p-4 rounded-2xl border-2 border-sky-400 bg-sky-50 font-bold transition-all flex items-center justify-between";
+
+      // 기체 선택 리스트를 각 실험에 최적화된 기체 4종으로 세팅
+      const selectZone = document.getElementById('lab-gas-select');
+      selectZone.innerHTML = '';
+
+      let optimizedGases = [];
+      if (expName === 'balloon') {
+        optimizedGases = ['helium', 'hydrogen', 'co2', 'watervapor'];
+      } else if (expName === 'candle') {
+        optimizedGases = ['oxygen', 'co2', 'nitrogen', 'methane'];
+      } else if (expName === 'snack') {
+        optimizedGases = ['nitrogen', 'oxygen', 'co2', 'ammonia'];
+      } else if (expName === 'neon') {
+        optimizedGases = ['neon', 'argon', 'xenon', 'co2'];
+      }
+
+      optimizedGases.forEach(gId => {
+        const gasInfo = gases.find(g => g.id === gId);
+        if (gasInfo) {
+          const btn = document.createElement('button');
+          btn.className = "bg-slate-50 hover:bg-sky-100 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-700 font-bold text-center flex flex-col items-center gap-1 transition-all";
+          btn.setAttribute('onclick', `injectGas('${gId}')`);
+          btn.innerHTML = `
+            <span class="text-xl">${gasInfo.emoji}</span>
+            <span>${gasInfo.name}</span>
+            <span class="text-[10px] font-normal text-sky-500">${gasInfo.formula}</span>
+          `;
+          selectZone.appendChild(btn);
+        }
+      });
+
+      // 렌더존 초기화
+      resetRenderZone();
+    }
+
+    // 렌더존 초기화
+    function resetRenderZone() {
+      const zone = document.getElementById('lab-render-zone');
+      const resultText = document.getElementById('lab-result-text');
+      
+      if (selectedExp === 'balloon') {
+        zone.innerHTML = `
+          <div id="render-balloon" class="flex flex-col items-center justify-center transition-all duration-1000 relative">
+            <div id="lab-balloon-graphic" class="w-24 h-28 bg-slate-700 rounded-full flex flex-col items-center justify-center relative shadow-lg transform origin-bottom transition-all duration-1000 scale-50">
+              <span id="lab-balloon-text" class="text-white text-[10px] font-bold">기체 주입 전</span>
+              <div class="absolute bottom-[-10px] w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[12px] border-t-inherit"></div>
+            </div>
+            <div class="w-0.5 h-20 bg-slate-400 rounded"></div>
+            <div class="w-12 h-6 bg-amber-700 rounded-t-md text-[8px] text-center pt-1 text-slate-200">주입 노즐</div>
+          </div>
+        `;
+        resultText.innerHTML = "알맞은 기체를 선택해서 풍선을 부풀려보자! 가벼운 기체는 하늘 높이 날아갈까?";
+      } 
+      else if (selectedExp === 'candle') {
+        zone.innerHTML = `
+          <div id="render-candle" class="flex flex-col items-center justify-center relative">
+            <!-- 촛불 이미지 -->
+            <div id="lab-candle-flame" class="w-8 h-12 bg-amber-500 rounded-full blur-[2px] mb-1 transform origin-bottom transition-all duration-500 scale-100 animate-pulse bg-gradient-to-t from-red-600 via-yellow-400 to-white"></div>
+            <div class="w-2 h-4 bg-slate-300"></div>
+            <div class="w-8 h-20 bg-rose-500 rounded-lg shadow-md border-b-4 border-rose-600"></div>
+            <!-- 소독컵 유리막 -->
+            <div class="absolute bottom-0 w-32 h-48 border-2 border-slate-700/30 bg-sky-200/5 rounded-t-3xl"></div>
+          </div>
+        `;
+        resultText.innerHTML = "초를 켜두고 유리컵을 씌웠어. 어떤 기체를 불어넣으면 촛불이 어떻게 바뀔까?";
+      } 
+      else if (selectedExp === 'snack') {
+        zone.innerHTML = `
+          <div id="render-snack" class="flex flex-col items-center justify-center relative">
+            <div id="lab-snack-bag" class="w-36 h-40 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex flex-col items-center justify-between p-4 shadow-xl border-t-4 border-b-4 border-amber-300 transform transition-all duration-1000 scale-75">
+              <span class="text-[8px] text-slate-100">CRISPY POTATO CHIP</span>
+              <span class="text-lg text-white font-jua">🥔 맛있는 감자칩</span>
+              <span id="lab-snack-status" class="text-[9px] bg-amber-700 text-amber-200 px-2 py-0.5 rounded-full font-bold">납작함</span>
+            </div>
+          </div>
+        `;
+        resultText.innerHTML = "과자를 바삭바삭하고 든든하게 지켜주기 위해, 과자 봉지 속에 든든한 방패 기체를 채워보자!";
+      } 
+      else if (selectedExp === 'neon') {
+        zone.innerHTML = `
+          <div id="render-neon" class="flex flex-col items-center justify-center w-full max-w-sm h-40 border-4 border-slate-800 rounded-2xl relative bg-black/60 shadow-inner">
+            <div id="lab-neon-glass" class="w-4/5 h-8 bg-slate-800/80 rounded-full border border-slate-700 transition-all duration-700 flex items-center justify-center text-slate-600 font-jua text-sm uppercase tracking-widest">
+              Neon Light Tube
+            </div>
+            <!-- 스위치 선 -->
+            <div class="absolute bottom-2 right-4 flex items-center gap-1.5 bg-slate-800 px-3 py-1 rounded border border-slate-700">
+              <span class="text-[8px] text-slate-400">전원:</span>
+              <button id="lab-neon-switch" disabled class="bg-red-600 text-[8px] px-2 py-0.5 rounded text-white font-bold cursor-not-allowed">OFF</button>
+            </div>
+          </div>
+        `;
+        resultText.innerHTML = "비활성 유리 튜브에 비활성 기체를 주입하고 고압 전원 버튼을 켜 보자! 어떤 컬러로 빛날까?";
+      }
+    }
+
+    // 🧪 가스 주입 시뮬레이션 인터랙티브 작동
+    function injectGas(gasId) {
+      playSound('whoosh');
+      const gas = gases.find(g => g.id === gasId);
+      const resultText = document.getElementById('lab-result-text');
+
+      if (selectedExp === 'balloon') {
+        const balloon = document.getElementById('lab-balloon-graphic');
+        const balloonText = document.getElementById('lab-balloon-text');
+        
+        // 가스 컬러 세팅
+        let color = "bg-sky-500";
+        if(gasId === 'helium') color = "bg-rose-500 border-rose-600";
+        if(gasId === 'hydrogen') color = "bg-emerald-500 border-emerald-600";
+        if(gasId === 'co2') color = "bg-slate-600 border-slate-700";
+        if(gasId === 'watervapor') color = "bg-slate-300 border-slate-400";
+
+        // 클래스 리셋 후 부풀기
+        balloon.className = `w-24 h-28 rounded-full flex flex-col items-center justify-center relative shadow-lg transform origin-bottom transition-all duration-[2000ms] border-2 ${color} scale-110`;
+        balloonText.textContent = `${gas.name} (${gas.formula})`;
+
+        setTimeout(() => {
+          if (gasId === 'helium' || gasId === 'hydrogen') {
+            balloon.style.transform = "translateY(-150px) scale(1.1)";
+            resultText.innerHTML = `🎈 <strong class="text-sky-400">${gas.name}</strong>은(는) 공기보다 훨씬 가볍기 때문에 주입기를 떠나 <strong class="text-green-400">하늘 높이 둥둥 떠올라 가요!</strong>`;
+            playSound('success');
+          } else if (gasId === 'co2') {
+            balloon.style.transform = "translateY(15px) scale(1.15) rotate(10deg)";
+            resultText.innerHTML = `🎈 <strong class="text-sky-400">${gas.name}</strong>은(는) <strong class="text-amber-400">공기보다 훨씬 무겁기 때문에</strong> 풍선이 두둥실 뜨지 못하고 바닥으로 쿵 무겁게 가라앉아요!`;
+          } else if (gasId === 'watervapor') {
+            balloon.style.transform = "scale(0.95)";
+            resultText.innerHTML = `🎈 <strong class="text-sky-400">${gas.name}</strong>을(를) 채우니 잠시 팽창했다가 식으면서 <strong class="text-blue-300">내부에서 서서히 물방울로 변해</strong> 쪼그라들기 시작해요!`;
+          }
+        }, 1500);
+      } 
+      
+      else if (selectedExp === 'candle') {
+        const flame = document.getElementById('lab-candle-flame');
+        
+        if (gasId === 'oxygen') {
+          flame.className = "w-14 h-20 bg-amber-400 rounded-full blur-[1px] mb-1 transform origin-bottom transition-all duration-[1500ms] scale-150 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-amber-200 via-yellow-400 to-red-600 shadow-[0_0_20px_#f59e0b]";
+          resultText.innerHTML = `🕯️ <strong class="text-sky-400">산소</strong>를 주입하자마자 다른 물질이 타는 것을 도와주는 강력한 성질 덕분에 <strong class="text-red-400">촛불 불꽃이 화르륵 더 크게 타올라요!</strong>`;
+          playSound('success');
+        } else if (gasId === 'co2' || gasId === 'nitrogen') {
+          flame.className = "w-0 h-0 bg-slate-500 rounded-full mb-1 transform origin-bottom transition-all duration-[1000ms] scale-0";
+          resultText.innerHTML = `🕯️ <strong class="text-sky-400">${gas.name}</strong>을(를) 불어넣으니 산소가 순식간에 차단되고 타지 않는 성질로 인해 <strong class="text-slate-400">촛불 불꽃이 슉! 즉시 꺼져버렸어요.</strong>`;
+          playSound('fail');
+        } else if (gasId === 'methane') {
+          flame.className = "w-20 h-28 bg-blue-500 rounded-full blur-[1px] mb-1 transform origin-bottom transition-all duration-[1000ms] scale-150 bg-gradient-to-t from-blue-700 via-cyan-400 to-white shadow-[0_0_25px_#3b82f6]";
+          resultText.innerHTML = `🔥 <strong class="text-sky-400">메테인</strong>을 주입하자마자 불에 격렬히 타오르는 가연성 기체 특성상 <strong class="text-blue-300">파란색 커다란 폭발적 가스 불꽃이 되어 솟구칩니다!</strong> 불조심 해야 해요!`;
+        }
+      } 
+      
+      else if (selectedExp === 'snack') {
+        const bag = document.getElementById('lab-snack-bag');
+        const status = document.getElementById('lab-snack-status');
+        
+        if (gasId === 'nitrogen') {
+          bag.className = "w-40 h-44 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex flex-col items-center justify-between p-4 shadow-2xl border-t-4 border-b-4 border-amber-300 transform transition-all duration-1000 scale-105 border-green-400 shadow-[0_0_15px_#22c55e]";
+          status.className = "text-[9px] bg-green-600 text-white px-2 py-0.5 rounded-full font-bold";
+          status.textContent = "질소 포장 완벽!";
+          resultText.innerHTML = `🥔 <strong class="text-sky-400">질소</strong>는 완벽하게 안전하고 얌전해서 감자칩 과자가 부서지지 않게 <strong class="text-green-400">봉지를 빵빵하게 부풀리고, 신선도를 바삭하게 지켜줘요!</strong>`;
+          playSound('success');
+        } else if (gasId === 'oxygen') {
+          bag.className = "w-32 h-36 bg-gradient-to-br from-yellow-700 to-amber-900 rounded-xl flex flex-col items-center justify-between p-4 shadow-md border-t-4 border-b-4 border-yellow-800 transform transition-all duration-1000 scale-90 border-red-500";
+          status.className = "text-[9px] bg-red-600 text-white px-2 py-0.5 rounded-full font-bold";
+          status.textContent = "음식 상함 / 눅눅";
+          resultText.innerHTML = `🥔 <strong class="text-sky-400">산소</strong>를 넣으면 과자 속의 기름과 공기가 결합해 과자가 <strong class="text-amber-500">금세 상하고 눅눅해지며 나쁜 기름 냄새가 나기 시작해요!</strong> 과자 봉지엔 절대 산소를 넣으면 안 돼요.`;
+          playSound('fail');
+        } else if (gasId === 'co2') {
+          bag.className = "w-36 h-40 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex flex-col items-center justify-between p-4 shadow-xl border-t-4 border-b-4 border-amber-300 transform transition-all duration-1000 scale-100";
+          status.className = "text-[9px] bg-slate-600 text-slate-200 px-2 py-0.5 rounded-full font-bold";
+          status.textContent = "포장 가능하나 맛변함";
+          resultText.innerHTML = `🥔 <strong class="text-sky-400">이산화 탄소</strong>를 넣으면 과자는 눅눅해지지 않지만 과자 기름에 탄산이 살짝 배어들어 맛이 시큼해질 수 있어요!`;
+        } else if (gasId === 'ammonia') {
+          bag.className = "w-34 h-38 bg-gradient-to-br from-lime-800 to-emerald-950 rounded-xl flex flex-col items-center justify-between p-4 shadow-md border-t-4 border-b-4 border-emerald-900 transform transition-all duration-1000 scale-95";
+          status.className = "text-[9px] bg-emerald-600 text-emerald-100 px-2 py-0.5 rounded-full font-bold";
+          status.textContent = "지독한 냄새 가득!";
+          resultText.innerHTML = `🤢 <strong class="text-sky-400">암모니아</strong>를 채웠더니 과자 봉지를 열자마자 <strong class="text-emerald-400">코를 찌르는 끔찍한 오줌 냄새가 진동을 해요!</strong> 절대 먹을 수 없어요!`;
+          playSound('fail');
+        }
+      } 
+      
+      else if (selectedExp === 'neon') {
+        const tube = document.getElementById('lab-neon-glass');
+        const sw = document.getElementById('lab-neon-switch');
+        
+        sw.disabled = false;
+        sw.classList.remove('cursor-not-allowed', 'bg-red-600');
+        sw.classList.add('bg-green-500', 'cursor-pointer');
+        sw.textContent = "ON";
+
+        let shadowColor = "";
+        let textColor = "";
+        let glowDesc = "";
+
+        if (gasId === 'neon') {
+          shadowColor = "shadow-[0_0_30px_#f97316] border-orange-500 bg-orange-500 text-white";
+          textColor = "text-orange-100";
+          glowDesc = `<strong class="text-orange-400">눈이 번쩍 뜨이는 아주 선명한 붉은색 주황 불빛</strong>이 흘러나옵니다! 밤거리의 대표 간판을 만드는 주인공이에요.`;
+        } else if (gasId === 'argon') {
+          shadowColor = "shadow-[0_0_30px_#a855f7] border-purple-500 bg-purple-500 text-white";
+          textColor = "text-purple-100";
+          glowDesc = `<strong class="text-purple-400">은은하고 예쁜 보랏빛 파란 조명</strong>이 비추어집니다! 고압 절연 튜브 등에 널리 활용돼요.`;
+        } else if (gasId === 'xenon') {
+          shadowColor = "shadow-[0_0_35px_#e2e8f0] border-slate-300 bg-slate-100 text-slate-900";
+          textColor = "text-blue-500";
+          glowDesc = `<strong class="text-white">엄청나게 강하고 정밀하게 밝은 섬광 백색 불빛</strong>이 터져 나옵니다! 고성능 전구나 카메라 플래시에 쓰여요.`;
+        } else if (gasId === 'co2') {
+          shadowColor = "bg-slate-950 border-slate-900 text-slate-800";
+          textColor = "text-slate-800";
+          glowDesc = `아무 빛도 나지 않네요. <strong class="text-slate-400">이산화 탄소는 비활성 가스가 아니라서 전기가 통해도 예쁜 방전 빛을 내지 못해요.</strong>`;
+          playSound('fail');
+          sw.disabled = true;
+          sw.textContent = "OFF";
+          sw.className = "bg-red-600 text-[8px] px-2 py-0.5 rounded text-white font-bold cursor-not-allowed";
+        }
+
+        tube.className = `w-4/5 h-10 rounded-full border transition-all duration-700 flex items-center justify-center font-jua text-base uppercase tracking-widest ${shadowColor}`;
+        tube.innerHTML = `<span class="${textColor}">${gas.name} (${gas.formula}) LIGHT!</span>`;
+        
+        if(gasId !== 'co2') {
+          resultText.innerHTML = `🚨 유리에 고압 전기를 걸어 가스를 전동하자 ${glowDesc}`;
+          playSound('success');
+        }
+      }
+    }
+
+    // ----------------------------------------
+    // 💡 퀴즈 게임 로직 구현
+    // ----------------------------------------
+    let activeQuiz = [];
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+
+    function startQuiz() {
+      playSound('click');
+      // 퀴즈 데이터 풀에서 무작위로 5문제를 골라 셔플
+      const shuffled = [...quizPool].sort(() => 0.5 - Math.random());
+      activeQuiz = shuffled.slice(0, 5);
+      currentQuizIndex = 0;
+      quizScore = 0;
+
+      document.getElementById('quiz-start-screen').classList.add('hidden');
+      document.getElementById('quiz-play-screen').classList.remove('hidden');
+      document.getElementById('quiz-end-screen').classList.add('hidden');
+
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const qData = activeQuiz[currentQuizIndex];
+      document.getElementById('quiz-progress').textContent = `${currentQuizIndex + 1}단계 / 5단계`;
+      document.getElementById('quiz-score').textContent = `점수: ${quizScore}점`;
+      document.getElementById('quiz-question-title').textContent = qData.question;
+
+      const optContainer = document.getElementById('quiz-options-container');
+      optContainer.innerHTML = '';
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-sky-300 hover:bg-sky-50 font-bold transition-all text-sm flex justify-between items-center bg-white shadow-sm";
+        btn.setAttribute('onclick', `checkQuizAnswer(${idx})`);
+        btn.innerHTML = `
+          <span>${opt}</span>
+          <span class="text-xs text-sky-400">선택하기 👉</span>
+        `;
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(selectedIdx) {
+      const qData = activeQuiz[currentQuizIndex];
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+
+      // 중복 선택을 방지하기 위해 보기 버튼 비활성화
+      const buttons = document.getElementById('quiz-options-container').querySelectorAll('button');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedIdx === qData.answer) {
+        playSound('success');
+        quizScore += 20;
+        feedback.className = "p-4 rounded-2xl text-center font-bold text-sm mb-4 bg-green-100 text-green-700 border border-green-200";
+        feedback.innerHTML = `🎉 정답입니다! 아주 잘 맞췄어요!<br><span class="font-normal text-xs mt-1 block text-green-600">${qData.desc}</span>`;
+      } else {
+        playSound('fail');
+        feedback.className = "p-4 rounded-2xl text-center font-bold text-sm mb-4 bg-red-100 text-red-700 border border-red-200";
+        feedback.innerHTML = `😢 아쉽게도 틀렸어요. 정답은 <strong class="underline">${qData.options[qData.answer]}</strong> 입니다!<br><span class="font-normal text-xs mt-1 block text-red-600">${qData.desc}</span>`;
+      }
+
+      // 3.5초 뒤 다음 문제로 이동
+      setTimeout(() => {
+        currentQuizIndex++;
+        if (currentQuizIndex < 5) {
+          showQuestion();
+        } else {
+          // 완료 스크린 출력
+          document.getElementById('quiz-play-screen').classList.add('hidden');
+          document.getElementById('quiz-end-screen').classList.remove('hidden');
+          playSound('success');
+        }
+      }, 4000);
+    }
+
+    function goToCertTab() {
+      changeTab('cert');
+    }
+
+    // ----------------------------------------
+    // 🏆 기체 박사 상장 발급 로직 구현
+    // ----------------------------------------
+    function updateCertName() {
+      const name = document.getElementById('student-name').value.trim();
+      const viewer = document.getElementById('cert-viewer-name');
+      if (name) {
+        viewer.textContent = name;
+      } else {
+        viewer.textContent = "어린이 탐험가";
+      }
+    }
+
+    // 오늘 날짜 출력 세팅
+    const today = new Date();
+    const formattedDate = `${today.getFullYear()}년 ${String(today.getMonth() + 1).padStart(2, '0')}월 ${String(today.getDate()).padStart(2, '0')}일`;
+    document.getElementById('cert-date').textContent = formattedDate;
+
+    // 인쇄/PDF 저장 기능 브라우저 출력 트리거
+    function printCertificate() {
+      playSound('click');
+      window.print();
+    }
+  </script>
+</body>
+</html>
